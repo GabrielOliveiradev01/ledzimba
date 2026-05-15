@@ -1,0 +1,464 @@
+:root {
+  --ink: #06080c;
+  --blue-bar: #00afef;
+  --white: #ffffff;
+  --font-sans: "Montserrat", system-ui, sans-serif;
+  --footer-lockup: 96px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--ink);
+  color: var(--white);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ——— Hero (layout do banner) ——— */
+.hero {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/hero-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 90% 70% at 50% 45%, transparent 30%, rgba(0, 0, 0, 0.35) 100%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, transparent 35%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: clamp(2rem, 5.5vw, 3.75rem) clamp(1rem, 3vw, 2.5rem) clamp(0.75rem, 2vw, 1.25rem);
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.hero-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.led-logo-img {
+  display: block;
+  width: clamp(112px, 22.5vw, 260px);
+  height: auto;
+  max-width: min(100%, 36vw);
+}
+
+.hero-dorms {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.dorms-graphic {
+  display: block;
+  width: clamp(144px, 28vw, 330px);
+  height: auto;
+  max-width: min(100%, 38vw);
+}
+
+.hero-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+  gap: clamp(0.65rem, 2.5vw, 1.25rem);
+  padding: clamp(1rem, 4vw, 3rem) clamp(0.5rem, 2vw, 1rem);
+  width: 100%;
+}
+
+.ficha-cadastro {
+  width: 100%;
+  max-width: min(96vw, 920px);
+  margin: 0 auto;
+  padding: clamp(0.65rem, 2vw, 0.95rem) clamp(0.75rem, 2.5vw, 1.1rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(255, 255, 255, 0.018) 50%,
+    rgba(0, 175, 239, 0.035) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.ficha-heading {
+  margin: 0;
+  font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+  font-weight: 700;
+  color: var(--white);
+  text-align: center;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.95;
+}
+
+.ficha-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.28rem;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding-bottom: 2px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.ficha-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  flex: 0 1 200px;
+  min-width: min(200px, 42vw);
+}
+
+.ficha-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.ficha-field input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: var(--white);
+  background: rgba(0, 0, 0, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  padding: 0.5rem 0.6rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.ficha-field input::placeholder {
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.ficha-field input:focus {
+  background: rgba(0, 0, 0, 0.22);
+  border-color: rgba(0, 175, 239, 0.55);
+  box-shadow: 0 0 0 1px rgba(0, 175, 239, 0.18);
+}
+
+.ficha-submit {
+  flex: 0 0 auto;
+  margin: 0;
+  align-self: flex-end;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: rgba(0, 175, 239, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0.5rem 1.1rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.15s ease, transform 0.1s ease, background 0.15s ease;
+}
+
+.ficha-submit:hover {
+  filter: brightness(1.1);
+  background: var(--blue-bar);
+}
+
+.ficha-submit:active {
+  transform: scale(0.98);
+}
+
+.ficha-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  pointer-events: none;
+}
+
+.ficha-status {
+  margin: 0.15rem 0 0;
+  min-height: 1.2em;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.ficha-status.ficha-status--ok {
+  color: #7dffb0;
+}
+
+.ficha-status.ficha-status--erro {
+  color: #ff9b9b;
+}
+
+.hero-headline-img {
+  display: block;
+  width: min(92vw, 920px);
+  height: auto;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+.hero-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  margin-top: auto;
+  width: 100%;
+}
+
+.footer-logos-wrap {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.footer-logos {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.mcmv-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  text-align: right;
+}
+
+.mcmv-ico {
+  display: block;
+  width: var(--footer-lockup);
+  height: var(--footer-lockup);
+  max-width: none;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.zimba-logo {
+  display: block;
+  height: var(--footer-lockup);
+  width: auto;
+  max-width: min(200px, 48vw);
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.legal-tiny {
+  margin: 0;
+  font-size: clamp(0.5rem, 1.15vw, 0.65rem);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.58);
+  text-align: right;
+  max-width: 100%;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --footer-lockup: 68px;
+  }
+
+  .hero-inner {
+    padding-top: clamp(1rem, 3.5vw, 2rem);
+    padding-left: max(0.5rem, env(safe-area-inset-left));
+    padding-right: max(0.5rem, env(safe-area-inset-right));
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  .hero-top {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.4rem;
+    width: 100%;
+  }
+
+  .hero-brand {
+    align-items: center;
+    align-self: center;
+    width: 100%;
+  }
+
+  .led-logo-img {
+    max-width: min(100%, 78vw);
+    width: clamp(108px, 46vw, 200px);
+    margin: 0 auto;
+  }
+
+  .hero-dorms {
+    align-self: center;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .dorms-graphic {
+    max-width: min(100%, 78vw);
+    width: clamp(124px, 48vw, 248px);
+    margin: 0 auto;
+  }
+
+  .hero-center {
+    gap: clamp(0.4rem, 1.8vw, 0.7rem);
+    padding: clamp(0.3rem, 1.2vw, 0.65rem) max(0.3rem, env(safe-area-inset-left)) clamp(0.3rem, 1.2vw, 0.65rem)
+      max(0.3rem, env(safe-area-inset-right));
+    min-height: 0;
+    align-items: center;
+  }
+
+  .ficha-cadastro {
+    max-width: min(100%, 22rem);
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0.45rem 0.42rem;
+    gap: 0.2rem;
+  }
+
+  .ficha-heading {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+  }
+
+  .ficha-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0.2rem;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+
+  .ficha-field {
+    flex: none;
+    flex-basis: auto;
+    align-self: stretch;
+    min-width: 0;
+    width: 100%;
+    gap: 0.14rem;
+  }
+
+  .ficha-submit {
+    flex: none;
+    width: 100%;
+    margin-top: 0;
+    align-self: stretch;
+    padding: 0.58rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .ficha-field input {
+    font-size: 16px;
+    padding: 0.52rem 0.55rem;
+  }
+
+  .ficha-label {
+    font-size: 0.62rem;
+  }
+
+  .hero-headline-img {
+    width: 100%;
+    max-width: min(100%, 100vw - 1rem);
+  }
+
+  .zimba-logo {
+    max-width: min(160px, 52vw);
+    margin: 0 auto;
+  }
+
+  .hero-footer {
+    gap: 0.38rem;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    align-items: center;
+  }
+
+  .footer-logos-wrap {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .footer-logos {
+    width: auto;
+    max-width: 100%;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .mcmv-row {
+    align-items: center;
+    text-align: center;
+  }
+
+  .legal-tiny {
+    text-align: center;
+    font-size: clamp(0.52rem, 2.85vw, 0.66rem);
+    line-height: 1.48;
+    padding: 0 0.35rem;
+    color: rgba(255, 255, 255, 0.62);
+    max-width: 26rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

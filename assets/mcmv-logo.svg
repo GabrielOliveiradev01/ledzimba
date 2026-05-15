@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" role="img" aria-label="Minha Casa Minha Vida">
+  <circle cx="32" cy="32" r="20" fill="#f5c542"/>
+  <path fill="#0a5f9e" d="M56 46V26l12-10 12 10v20H56z"/>
+  <rect x="68" y="34" width="8" height="12" fill="#fff" rx="1"/>
+  <path fill="#0a5f9e" d="M64 28h16v3H64z"/>
+  <text x="88" y="28" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700" fill="#0a5f9e">Minha Casa</text>
+  <text x="88" y="48" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700" fill="#0a5f9e">Minha Vida</text>
+  <text x="88" y="60" font-family="Montserrat, Arial, sans-serif" font-size="7.5" font-weight="600" fill="#2e7d32" letter-spacing="0.06em">PROGRAMA HABITACIONAL</text>
+</svg>

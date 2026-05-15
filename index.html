@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>L.ED Alto da Boa Vista · 2 dorms</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Fundo: image_19329e13-IA 2.png exportado para assets/hero-bg.jpg (~4K: 3840×1083, JPEG 90%). Reexportar após editar o PNG. -->
+    <section class="hero" aria-label="Campanha L.ED Alto da Boa Vista">
+      <div class="hero-bg" role="presentation"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <header class="hero-top">
+          <div class="hero-brand">
+            <img
+              class="led-logo-img"
+              src="assets/led-logo.png"
+              width="1400"
+              height="802"
+              alt="L.ED Alto da Boa Vista"
+              decoding="async"
+            />
+          </div>
+
+          <div class="hero-dorms">
+            <img
+              class="dorms-graphic"
+              src="assets/2-dorms-breve-lancamento.png"
+              width="2000"
+              height="556"
+              alt="2 DORMS. Breve lançamento"
+              decoding="async"
+            />
+          </div>
+        </header>
+
+        <div class="hero-center">
+          <form class="ficha-cadastro" id="ficha-cadastro" novalidate>
+            <p class="ficha-heading">Cadastro</p>
+            <div class="ficha-row">
+              <label class="ficha-field">
+                <span class="ficha-label">Nome</span>
+                <input type="text" name="nome" autocomplete="name" required placeholder="Nome completo" />
+              </label>
+              <label class="ficha-field">
+                <span class="ficha-label">E-mail</span>
+                <input type="email" name="email" autocomplete="email" required placeholder="email@exemplo.com" />
+              </label>
+              <label class="ficha-field">
+                <span class="ficha-label">Telefone</span>
+                <input type="tel" name="telefone" autocomplete="tel" required placeholder="(00) 00000-0000" />
+              </label>
+              <button type="submit" class="ficha-submit" id="ficha-submit">Enviar</button>
+            </div>
+            <p id="ficha-status" class="ficha-status" role="status" aria-live="polite"></p>
+          </form>
+          <img
+            class="hero-headline-img"
+            src="assets/texto-principal.png"
+            width="2000"
+            height="230"
+            alt="Clube e lazer no rooftop. Vista de cinema."
+            decoding="async"
+          />
+        </div>
+
+        <footer class="hero-footer">
+          <div class="footer-logos-wrap">
+            <div class="footer-logos">
+              <div class="mcmv-row">
+                <img
+                  class="mcmv-ico"
+                  src="assets/mcmv-logo.png"
+                  width="96"
+                  height="96"
+                  alt="Minha Casa Minha Vida"
+                  decoding="async"
+                />
+              </div>
+              <img
+                class="zimba-logo"
+                src="assets/zimba-logo.png"
+                width="512"
+                height="220"
+                alt="Zimba Empreendimentos"
+                decoding="async"
+              />
+            </div>
+          </div>
+          <p class="legal-tiny">
+            O empreendimento só poderá ser comercializado após o registro de imóveis no cartório competente.
+            Material preliminar de pesquisa de mercado sujeito a alteração sem aviso prévio. O empreendimento será
+            entregue conforme o Memorial Descritivo. Mais informações, consulte corretores credenciados em nosso
+            plantão de vendas.
+          </p>
+        </footer>
+      </div>
+    </section>
+    <script src="script.js"></script>
+  </body>
+</html>
